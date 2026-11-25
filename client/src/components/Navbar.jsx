@@ -17,7 +17,7 @@ import GitHubIcon from "@mui/icons-material/GitHub";
 export default function Navbar() {
   const [anchorEl, setanchorEl] = useState(null);
 
-  const pages = ["About", "Skills", "Projects", "Contact"];
+  const pages = ["About", "Projects", "Skills", "Contact"];
 
   const handleClose = () => {
     setanchorEl(null);
@@ -59,6 +59,8 @@ export default function Navbar() {
                 className="navbar-icon-link"
                 href="https://github.com/Andydchoo"
                 target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub profile"
               >
                 <GitHubIcon />
               </Button>
@@ -66,6 +68,8 @@ export default function Navbar() {
                 className="navbar-icon-link"
                 href="https://www.linkedin.com/in/andychoo"
                 target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn profile"
               >
                 <LinkedInIcon />
               </Button>
@@ -74,7 +78,8 @@ export default function Navbar() {
             <Box className="navbar-mobile-menu">
               <IconButton
                 size="large"
-                aria-controls="menu-appbar"
+                aria-label="Open menu"
+                aria-controls="menu-nav"
                 aria-haspopup="true"
                 onClick={handleClick}
                 className="navbar-icon-link"

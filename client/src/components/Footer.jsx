@@ -9,7 +9,7 @@ export default function Footer() {
       <AppBar className="footer" position="static">
         <Toolbar>
           <Typography className="footer-copyright" variant="body1">
-            &copy; 2023 Andy Choo
+            &copy; {new Date().getFullYear()} Andy Choo
           </Typography>
           {/* Social's icons */}
           <Box className="footer-socials">
@@ -17,6 +17,8 @@ export default function Footer() {
               className="footer-link"
               href="https://www.linkedin.com/in/andychoo"
               target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn profile"
             >
               <LinkedInIcon />
             </Button>
@@ -24,6 +26,8 @@ export default function Footer() {
               className="footer-link"
               href="https://github.com/Andydchoo"
               target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub profile"
             >
               <GitHubIcon />
             </Button>

@@ -11,6 +11,8 @@ import {
   Stack,
 } from "@mui/material";
 import Email from "@mui/icons-material/Email";
+import LinkedInIcon from "@mui/icons-material/LinkedIn";
+import GitHubIcon from "@mui/icons-material/GitHub";
 
 // - Todo
 //    - Fix up spacing
@@ -64,6 +66,7 @@ export default function Contact() {
           <Typography
             className="contact-description"
             variant="h6"
+            component="p"
             align="center"
             gutterBottom
           >
@@ -74,8 +77,6 @@ export default function Contact() {
             className="contact-email"
             variant="h6"
             align="center"
-            target="_blank"
-            rel="noreferrer"
             href={`mailto:andydchoo@gmail.com`}
             underline="hover"
             gutterBottom
@@ -83,6 +84,32 @@ export default function Contact() {
             {/* Icon is not aligned properly */}
             <Email />
             {"AndyDChoo@gmail.com"}
+          </Link>
+          <Link
+            className="contact-email"
+            variant="h6"
+            align="center"
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://www.linkedin.com/in/andychoo"
+            underline="hover"
+            gutterBottom
+          >
+            <LinkedInIcon />
+            {"linkedin.com/in/AndyChoo"}
+          </Link>
+          <Link
+            className="contact-email"
+            variant="h6"
+            align="center"
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://github.com/Andydchoo"
+            underline="hover"
+            gutterBottom
+          >
+            <GitHubIcon />
+            {"github.com/AndyDChoo"}
           </Link>
         </Stack>
 
@@ -140,11 +167,13 @@ export default function Contact() {
                 color="primary"
                 type="submit"
               >
-                Send Message
+                Send message
               </Button>
               <Typography
                 className="contact-status"
                 variant="h6"
+                component="p"
+                role="status"
                 align="center"
                 gutterBottom
               >

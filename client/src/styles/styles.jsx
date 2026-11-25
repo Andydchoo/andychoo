@@ -15,14 +15,15 @@ export const theme = createTheme({
   },
   palette: {
     background: {
-      default: "#121212",
-      paper: "#292929",
+      default: "#101010",
+      paper: "#202020",
       variant: "#292929",
       variant2: "#3b3b3b",
     },
     primary: {
-      main: "#a088fd",
-      variant: "#8a72e6",
+      main: "#00729a",
+      light: "#33b6e3",
+      variant: "#00a4dc",
     },
     secondary: {
       main: "#03dac6",

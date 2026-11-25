@@ -17,8 +17,8 @@ export default function App() {
         <CssBaseline />
         <Navbar id="Navbar" />
         <About />
-        <Skills />
         <Projects />
+        <Skills />
         <Contact />
         <Footer />
       </ThemeProvider>

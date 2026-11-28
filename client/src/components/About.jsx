@@ -1,4 +1,4 @@
-import * as React from "react";
+import React, { useState } from "react";
 import {
   Stack,
   Box,
@@ -13,17 +13,16 @@ import {
 import CloseIcon from "@mui/icons-material/Close";
 import VerifiedIcon from "@mui/icons-material/Verified";
 import EmojiEventsIcon from "@mui/icons-material/EmojiEvents";
-import { visibleProjects } from "../data/projects";
+import "./About.css";
 
 // Each credential opens a small popup with its proof.
+// wide: true gives the popup room for a wide picture.
 const credentials = [
   {
-    id: "aws",
     label: "AWS Certified Cloud Practitioner",
-    Icon: VerifiedIcon,
+    icon: <VerifiedIcon />,
     image: "/assets/aws-cloud-practitioner-badge.png",
     imageAlt: "AWS Certified Cloud Practitioner badge",
-    imageClass: "proof-badge",
     issuer: "Issued by Amazon Web Services",
     facts: [
       ["Issued", "August 14, 2024"],
@@ -35,66 +34,42 @@ const credentials = [
     },
   },
   {
-    id: "lpl",
     label: "LPL Financial Hackathon Winner",
-    Icon: EmojiEventsIcon,
+    icon: <EmojiEventsIcon />,
     image: "/assets/LPLWinScreen.jpeg",
     imageAlt:
       "LPL Financial closing ceremony slide naming Team 3, including Andrew Choo, as the Startup We’d Buy Tomorrow winner",
-    imageClass: "proof-slide",
+    wide: true,
     issuer:
       "“Startup We’d Buy Tomorrow” award, LPL Financial University Hackathon, October 2026",
     facts: [],
-    project: "revenuetwin",
+    link: {
+      label: "Try the RevenueTwin demo",
+      href: "https://revenuetwin.streamlit.app/",
+    },
   },
 ];
 
-// Opens a project write-up the same way a shared ?project= link does.
-const openProject = (slug) => {
-  const url = new URL(window.location.href);
-  url.searchParams.set("project", slug);
-  url.hash = "";
-  window.history.pushState({}, "", url);
-  window.dispatchEvent(new PopStateEvent("popstate"));
-};
-
-function ProofDialog({ credential, onClose }) {
-  if (!credential) return null;
-  const project =
-    credential.project &&
-    visibleProjects.find(
-      (p) => p.slug === credential.project && p.sections.length > 0
-    );
-
+// Popup showing one credential's proof
+function CredentialPopup({ credential, onClose }) {
   return (
     <Dialog
       open
       onClose={onClose}
       maxWidth={false}
-      aria-labelledby="proof-dialog-title"
       PaperProps={{
-        className: `proof-dialog ${
-          credential.imageClass === "proof-slide" ? "proof-dialog-wide" : ""
-        }`,
+        className: credential.wide ? "proof-dialog proof-dialog-wide" : "proof-dialog",
       }}
     >
-      <IconButton
-        className="project-dialog-close"
-        onClick={onClose}
-        aria-label="Close"
-      >
+      <IconButton className="close-button" onClick={onClose} aria-label="Close">
         <CloseIcon />
       </IconButton>
       <img
-        className={credential.imageClass}
+        className={credential.wide ? "proof-slide" : "proof-badge"}
         src={credential.image}
         alt={credential.imageAlt}
       />
-      <Typography
-        className="proof-dialog-title"
-        id="proof-dialog-title"
-        component="h2"
-      >
+      <Typography className="proof-dialog-title" component="h2">
         {credential.label}
       </Typography>
       <p className="proof-dialog-issuer">{credential.issuer}</p>
@@ -108,41 +83,27 @@ function ProofDialog({ credential, onClose }) {
           ))}
         </dl>
       )}
-      {credential.link && (
-        <Button
-          className="proof-dialog-button"
-          variant="contained"
-          href={credential.link.href}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {credential.link.label}
-        </Button>
-      )}
-      {project && (
-        <Button
-          className="proof-dialog-button"
-          variant="contained"
-          onClick={() => {
-            onClose();
-            openProject(project.slug);
-          }}
-        >
-          See the {project.title} project
-        </Button>
-      )}
+      <Button
+        className="proof-dialog-button"
+        variant="contained"
+        href={credential.link.href}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {credential.link.label}
+      </Button>
     </Dialog>
   );
 }
 
 export default function About() {
-  const [openId, setOpenId] = React.useState(null);
-  const openCredential = credentials.find((c) => c.id === openId);
+  // The credential whose popup is open, or null when it's closed
+  const [openCredential, setOpenCredential] = useState(null);
 
   return (
     <>
       {/* Anchor tag for About */}
-      <a className="about-anchor" id="About" href="/#">
+      <a className="anchor" id="About" href="/#">
         a
       </a>
       {/* Container for whole section */}
@@ -190,15 +151,15 @@ export default function About() {
               pickleball.
             </Typography>
             <ul className="about-credentials">
-              {credentials.map(({ id, label, Icon }) => (
-                <li key={id}>
+              {credentials.map((credential) => (
+                <li key={credential.label}>
                   <button
                     className="about-credential"
                     type="button"
-                    onClick={() => setOpenId(id)}
+                    onClick={() => setOpenCredential(credential)}
                   >
-                    <Icon className="about-credential-icon" />
-                    <span>{label}</span>
+                    {credential.icon}
+                    <span>{credential.label}</span>
                   </button>
                 </li>
               ))}
@@ -213,10 +174,12 @@ export default function About() {
           </Stack>
         </Container>
       </Box>
-      <ProofDialog
-        credential={openCredential}
-        onClose={() => setOpenId(null)}
-      />
+      {openCredential && (
+        <CredentialPopup
+          credential={openCredential}
+          onClose={() => setOpenCredential(null)}
+        />
+      )}
     </>
   );
 }

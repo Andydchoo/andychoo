@@ -1,0 +1,125 @@
+/* Text on the left and the form on the right on wider screens (see bottom) */
+.contact-layout {
+  align-items: center;
+  background: var(--color-black);
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: 1fr;
+  max-width: 980px;
+  padding-bottom: clamp(4rem, 7vw, 6rem);
+  padding-top: clamp(3rem, 6vw, 5rem);
+}
+
+.contact-intro {
+  align-items: flex-start;
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.contact-description,
+.contact-status {
+  color: var(--color-text-muted);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  max-width: 430px;
+  text-align: left;
+}
+
+.contact-email {
+  align-items: center;
+  color: var(--color-white);
+  display: inline-flex;
+  font-size: 1.125rem;
+  gap: 0.5rem;
+  padding: 0.4rem 0;
+}
+
+/* The form */
+.contact-card {
+  background-color: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+.contact-form {
+  display: flex;
+  justify-content: center;
+}
+
+.contact-fields {
+  align-items: stretch;
+  display: flex;
+  gap: 0.8rem;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Text boxes: dark background with light text */
+.contact-field {
+  background: var(--color-black-raised);
+  border-radius: 5px;
+  margin: 0;
+}
+
+.contact-field .MuiInputBase-input,
+.contact-field .MuiInputBase-inputMultiline {
+  color: var(--color-text);
+  font-size: 1rem;
+}
+
+.contact-field .MuiInputLabel-root {
+  color: #b4b4b4;
+  font-size: 1rem;
+}
+
+.contact-field .MuiInputLabel-root.Mui-focused {
+  color: var(--color-accent-light);
+}
+
+.contact-field .MuiOutlinedInput-root {
+  background: var(--color-black-raised);
+}
+
+.contact-field .MuiOutlinedInput-notchedOutline {
+  border-color: #3a3a3a;
+}
+
+.contact-field .MuiOutlinedInput-notchedOutline legend {
+  font-size: 0.75rem;
+}
+
+.contact-field .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: #5a5a5a;
+}
+
+.contact-field .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: var(--color-accent);
+}
+
+.contact-field .MuiInputAdornment-root {
+  color: var(--color-accent-dark);
+}
+
+.contact-submit {
+  align-self: flex-start;
+  background-color: var(--color-accent-dark);
+  border-radius: 5px;
+  color: var(--color-white);
+  font-size: 1rem;
+  font-weight: 800;
+  margin-top: 0.2rem;
+  padding: 0.55rem 1.8rem;
+  text-transform: none;
+}
+
+.contact-submit:hover {
+  background-color: #005a7a;
+}
+
+@media (min-width: 900px) {
+  .contact-layout {
+    grid-template-columns: 0.9fr 1.1fr;
+  }
+}

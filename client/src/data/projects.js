@@ -1,22 +1,16 @@
-// Projects appear on the page in this order.
+// My projects, shown on the site in this order.
 //
-// ready:       false keeps a project off the live site. It still shows while
-//              running locally (npm start), marked "Draft", so it can be reviewed.
-// writeupReady: optional. false keeps the popup write-up off the live site
-//              while the card itself stays live. It still shows locally.
-// description: the short text on the card.
-// imageUrl:    still image for the card, or "" for the checkered placeholder.
-// previewUrl:  short muted video that plays on hover, or "" for none.
-// demoUrl / sourceUrl: leave as "" to hide the button.
-// facts and sections: the popup write-up. A project with no sections has no
-//              popup and its card behaves as a plain card.
+// hidden:      add hidden: true to hide a project from the site.
+// imageUrl:    picture for the card.
+// previewUrl:  short video that plays on the card, or "" for none.
+// demoUrl / sourceUrl: leave as "" to hide that button.
+// facts and sections: the Details popup. A project with no sections
+//              has no Details button.
 
 const placeholderPreview = "assets/previews/placeholder.mp4";
 
 export const projects = [
   {
-    slug: "revenuetwin",
-    ready: true,
     title: "RevenueTwin",
     description:
       "AI-powered revenue integrity platform built with Python, Streamlit, and Amazon Bedrock. LPL Financial hackathon award winner.",
@@ -53,9 +47,6 @@ export const projects = [
     ],
   },
   {
-    slug: "home-server",
-    ready: true,
-    writeupReady: false,
     title: "Home Lab",
     description:
       "Self-hosted Proxmox server running Jellyfin in a container, reachable only through a Tailscale VPN.",
@@ -93,8 +84,6 @@ export const projects = [
     ],
   },
   {
-    slug: "restaurant-orders",
-    ready: true,
     title: "Restaurant Order System",
     description:
       "Online ordering system for a restaurant, built with Python, FastAPI, and JavaScript.",
@@ -131,9 +120,6 @@ export const projects = [
     ],
   },
   {
-    slug: "sankyu-studio",
-    ready: true,
-    writeupReady: false,
     title: "SankyuStudio",
     description:
       "Full-stack ecommerce website built with Next.js, Vercel, Stripe, and Sanity.io",
@@ -141,38 +127,42 @@ export const projects = [
     previewUrl: "",
     demoUrl: "https://sankyustudio.vercel.app/",
     sourceUrl: "",
-    facts: [
-      ["Client", "Toronto-based prop artist"],
-      ["Role", "Sole developer"],
-      ["Timeframe", "Started in 2023, built in stages"],
-      ["Result", "Over $10,000 in sales for the owner"],
-      ["Built with", "Next.js, Redux, Stripe, Sanity, Vercel"],
-      ["Source code", "Private (client project)"],
-    ],
-    sections: [
-      {
-        heading: "What it does",
-        body: [
-          "An online store for a Toronto prop artist selling cosplay props and commissions. Customers browse catalogues, choose a tier and check out; the owner manages products in a headless CMS.",
-        ],
-      },
-      {
-        heading: "How it’s built",
-        body: [
-          "Next.js for the front and back end, Sanity for products and content, Stripe for checkout, Redux for the cart, and Vercel for hosting. Every part of the stack was new to me, and getting Sanity and Next.js to work together was the hardest part.",
-        ],
-      },
-      {
-        heading: "My role and result",
-        body: [
-          "I built the site alone from the owner’s designs. It has led to over $10,000 in sales for the owner; ordering is paused while he sets up his studio.",
-        ],
-      },
-    ],
+    // Write-up not finished yet, so it has no Details button.
+    // To show it, delete the two empty lists below and remove the // in front
+    // of the facts and sections underneath.
+    facts: [],
+    sections: [],
+    // facts: [
+    //   ["Client", "Toronto-based prop artist"],
+    //   ["Role", "Sole developer"],
+    //   ["Timeframe", "Started in 2023, built in stages"],
+    //   ["Result", "Over $10,000 in sales for the owner"],
+    //   ["Built with", "Next.js, Redux, Stripe, Sanity, Vercel"],
+    //   ["Source code", "Private (client project)"],
+    // ],
+    // sections: [
+    //   {
+    //     heading: "What it does",
+    //     body: [
+    //       "An online store for a Toronto prop artist selling cosplay props and commissions. Customers browse catalogues, choose a tier and check out; the owner manages products in a headless CMS.",
+    //     ],
+    //   },
+    //   {
+    //     heading: "How it’s built",
+    //     body: [
+    //       "Next.js for the front and back end, Sanity for products and content, Stripe for checkout, Redux for the cart, and Vercel for hosting. Every part of the stack was new to me, and getting Sanity and Next.js to work together was the hardest part.",
+    //     ],
+    //   },
+    //   {
+    //     heading: "My role and result",
+    //     body: [
+    //       "I built the site alone from the owner’s designs. It has led to over $10,000 in sales for the owner; ordering is paused while he sets up his studio.",
+    //     ],
+    //   },
+    // ],
   },
   {
-    slug: "jellyfin-music",
-    ready: false,
+    hidden: true,
     title: "FinMusic",
     description:
       "iOS music player for Jellyfin servers with downloads, widgets and its own audio engine. Built in Swift with AI assistance.",
@@ -217,8 +207,7 @@ export const projects = [
     ],
   },
   {
-    slug: "ios-game",
-    ready: false,
+    hidden: true,
     title: "Hexagon Puzzle Game",
     description:
       "2048-style number puzzle on a hexagonal board for iOS. Built in Swift with AI assistance.",
@@ -262,8 +251,6 @@ export const projects = [
     ],
   },
   // {
-  //   slug: "vodu",
-  //   ready: true,
   //   title: "VodU",
   //   description:
   //     "Full-stack web app to upload, view, and comment on clips from video games. Built with React.js, Express.js, and MongoDB.",
@@ -275,8 +262,6 @@ export const projects = [
   //   sections: [],
   // },
   // {
-  //   slug: "daily-bounty",
-  //   ready: true,
   //   title: "The Daily Bounty(WIP)",
   //   description:
   //     "Web app for users to purchase leftover food for cheap. Built with React.js, and Express.js",
@@ -288,13 +273,3 @@ export const projects = [
   //   sections: [],
   // },
 ];
-
-const showDrafts = process.env.NODE_ENV !== "production";
-
-export const visibleProjects = projects
-  .filter((project) => project.ready || showDrafts)
-  .map((project) =>
-    showDrafts || project.writeupReady !== false
-      ? project
-      : { ...project, facts: [], sections: [] }
-  );

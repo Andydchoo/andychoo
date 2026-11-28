@@ -12,6 +12,7 @@ import Footer from "./components/Footer";
 
 export default function App() {
   return (
+    // injectFirst loads Material UI's styles before ours, so our CSS files can override them
     <StyledEngineProvider injectFirst>
       <ThemeProvider theme={theme}>
         <CssBaseline />

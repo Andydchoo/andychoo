@@ -13,6 +13,7 @@ import {
 import Email from "@mui/icons-material/Email";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import GitHubIcon from "@mui/icons-material/GitHub";
+import "./Contact.css";
 
 // - Todo
 //    - Fix up spacing
@@ -48,14 +49,14 @@ export default function Contact() {
 
   return (
     <>
-      <a className="contact-anchor" id="Contact" href="/#">
+      <a className="anchor" id="Contact" href="/#">
         a
       </a>
       <Container className="contact-layout">
         {/* Title/description */}
         <Stack className="contact-intro" direction="column">
           <Typography
-            className="contact-title"
+            className="section-title"
             variant="h2"
             fontWeight="600"
             align="center"

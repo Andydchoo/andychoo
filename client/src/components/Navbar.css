@@ -1,0 +1,98 @@
+.navbar {
+  background-color: var(--color-accent-dark);
+  min-height: var(--nav-height);
+}
+
+.navbar-inner {
+  margin: 0;
+  max-width: none;
+  padding: 0 clamp(2rem, 3vw, 3rem);
+  width: 100%;
+}
+
+.navbar .MuiToolbar-root {
+  display: flex;
+  justify-content: space-between;
+  min-height: var(--nav-height);
+  padding: 0;
+  width: 100%;
+}
+
+.navbar-brand {
+  color: var(--color-white);
+  display: flex;
+  flex: 0 1 auto;
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.navbar-link,
+.navbar-menu-link {
+  color: var(--color-white);
+  font-size: 1.5rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1;
+  padding: 0.5rem 0;
+  text-transform: none;
+}
+
+.navbar-icon-link,
+.navbar-menu-icon {
+  color: var(--color-white);
+}
+
+.navbar-icon-link {
+  height: 48px;
+  min-width: 0;
+  padding: 0;
+  width: 48px;
+}
+
+.navbar-icon-link .MuiSvgIcon-root {
+  font-size: 40px;
+}
+
+.navbar-menu .MuiPaper-root {
+  background-color: var(--color-accent-dark);
+}
+
+/* Phones and tablets: hamburger menu only */
+.navbar-mobile-menu {
+  display: flex;
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+.navbar-links,
+.navbar-social-links {
+  display: none;
+}
+
+/* Wider screens: page links and social icons instead of the hamburger menu */
+@media (min-width: 900px) {
+  .navbar-brand {
+    flex: 0 0 260px;
+  }
+
+  .navbar-mobile-menu {
+    display: none;
+  }
+
+  .navbar-links {
+    display: flex;
+    flex: 1 1 auto;
+    gap: clamp(2.4rem, 6vw, 5.8rem);
+    justify-content: center;
+  }
+
+  .navbar-social-links {
+    display: flex;
+    flex: 0 0 150px;
+    gap: 1.6rem;
+    justify-content: flex-end;
+  }
+}

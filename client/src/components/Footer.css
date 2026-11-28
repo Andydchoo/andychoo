@@ -1,0 +1,40 @@
+.footer {
+  background-color: var(--color-accent-dark);
+  width: 100%;
+}
+
+.footer .MuiToolbar-root {
+  justify-content: space-between;
+  margin: 0;
+  min-height: 70px;
+  padding: 0 clamp(2rem, 3vw, 3rem);
+  width: 100%;
+}
+
+.footer-copyright,
+.footer-link {
+  color: var(--color-white);
+}
+
+.footer-copyright {
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 1.6rem;
+  justify-content: flex-end;
+}
+
+.footer-link {
+  height: 48px;
+  min-width: 0;
+  padding: 0;
+  width: 48px;
+}
+
+.footer-link .MuiSvgIcon-root {
+  font-size: 36px;
+}

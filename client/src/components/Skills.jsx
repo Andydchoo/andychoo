@@ -7,6 +7,7 @@ import {
   Typography,
   Container,
 } from "@mui/material";
+import "./Skills.css";
 
 const skillGroups = [
   {
@@ -169,14 +170,14 @@ const skillGroups = [
 export default function Skills() {
   return (
     <>
-      <a className="skills-anchor" id="Skills" href="/#">
+      <a className="anchor" id="Skills" href="/#">
         a
       </a>
       <Card className="skills" elevation={4}>
         <Box className="skills-inner">
           <Container>
             <Typography
-              className="skills-title"
+              className="section-title skills-title"
               component="h2"
               variant="h2"
               align="center"

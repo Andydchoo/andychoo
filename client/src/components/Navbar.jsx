@@ -13,6 +13,7 @@ import {
 import MenuIcon from "@mui/icons-material/Menu";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import GitHubIcon from "@mui/icons-material/GitHub";
+import "./Navbar.css";
 
 export default function Navbar() {
   const [anchorEl, setanchorEl] = useState(null);

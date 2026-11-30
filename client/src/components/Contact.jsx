@@ -78,13 +78,13 @@ export default function Contact() {
             className="contact-email"
             variant="h6"
             align="center"
-            href={`hello@andychoo.com`}
+            href="mailto:hello@andychoo.com"
             underline="hover"
             gutterBottom
           >
             {/* Icon is not aligned properly */}
             <Email />
-            {"AndyDChoo@gmail.com"}
+            {"hello@andychoo.com"}
           </Link>
           <Link
             className="contact-email"

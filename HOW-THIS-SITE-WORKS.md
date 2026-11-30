@@ -7,6 +7,8 @@ My portfolio at andychoo.com. It's built with React (Create React App) and Mater
 ```text
 client/
 ├── public/assets/          Pictures and videos (project previews are in previews/)
+├── public/index.html       Page title, description and link-preview tags
+├── scripts/postbuild.js    Runs after each build: sitemap and prerendering
 └── src/
     ├── App.js              Puts the sections on the page in order
     ├── App.css             Site colors, fonts and a few shared styles
@@ -42,6 +44,15 @@ To restyle something, find its `className` in the `.jsx` file, then look in the 
 ## How the preview videos work
 
 On cards with a `previewUrl`, the video's `poster` is the project picture, so the picture shows until the video plays. `ProjectCard.jsx` plays it on hover on a computer. On a phone, it plays while the card is on screen, using the `useInView` hook from the `react-intersection-observer` package. Stopping calls `load()`, which puts the picture back.
+
+## How search engines find it (SEO)
+
+- **Title and description** (what shows in search results and link previews): the top of `public/index.html`. The description appears three times there; keep them the same.
+- **`public/robots.txt`**: tells search engines they may read the site and where the sitemap is.
+- **`components/StructuredData.jsx`**: a hidden summary (name, title, profiles, credentials, projects, skills) in the format search engines read. Projects and skills fill in on their own. Edit the `person` block when my title, profiles or credentials change.
+- **`scripts/postbuild.js`**: runs by itself at the end of every build. It writes `sitemap.xml` with today's date, then opens the built site in Chrome (no window) and saves the finished page into `build/index.html`, so readers that can't run JavaScript still see everything. It needs Chrome installed. If it can't run, it prints a warning and the build still works.
+
+After a change to the title, description or structured data, check it at [search.google.com/test/rich-results](https://search.google.com/test/rich-results).
 
 ## Run locally
 

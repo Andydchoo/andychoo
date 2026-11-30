@@ -50,7 +50,7 @@ export const projects = [
     title: "Home Lab",
     description:
       "Self-hosted Proxmox server running Jellyfin in a container, reachable only through a Tailscale VPN.",
-    imageUrl: "assets/jellyfin.png",
+    imageUrl: "assets/jellyfin.webp",
     previewUrl: "",
     demoUrl: "",
     sourceUrl: "",

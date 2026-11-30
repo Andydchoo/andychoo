@@ -9,7 +9,8 @@ import {
 } from "@mui/material";
 import "./Skills.css";
 
-const skillGroups = [
+// Exported so StructuredData.jsx can list the same skills for search engines
+export const skillGroups = [
   {
     title: "Cloud & Infrastructure",
     skills: [

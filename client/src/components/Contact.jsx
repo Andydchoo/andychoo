@@ -42,7 +42,7 @@ export default function Contact() {
       },
       (error) => {
         console.log(error.text);
-      }
+      },
     );
     e.target.reset();
   };
@@ -78,7 +78,7 @@ export default function Contact() {
             className="contact-email"
             variant="h6"
             align="center"
-            href={`mailto:andydchoo@gmail.com`}
+            href={`hello@andychoo.com`}
             underline="hover"
             gutterBottom
           >
